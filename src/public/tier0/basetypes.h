@@ -3,12 +3,14 @@
 
 typedef float vec_t;
 
-typedef struct color32_s
-{
-	bool operator!=( const struct color32_s &other ) const
-	{
-		return r != other.r || g != other.g || b != other.b || a != other.a;
-	}
+typedef struct color32_s {
+  bool operator!=(const struct color32_s &other) const {
+    return r != other.r || g != other.g || b != other.b || a != other.a;
+  }
 
-	byte r, g, b, a;
+  byte r, g, b, a;
 } color32;
+
+typedef int qboolean;
+typedef unsigned char byte;
+typedef unsigned short word;
