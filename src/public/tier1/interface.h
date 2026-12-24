@@ -20,5 +20,5 @@ public:
   const char *m_pName;
 
   InterfaceReg *m_pNext; // For the global list.
-  static InterfaceReg *s_pInterfaceRegs;
+  // static InterfaceReg *s_pInterfaceRegs;
 };
