@@ -73,3 +73,9 @@ enum RenderMode_t
 
 	kRenderModeCount,		// must be last
 };
+
+#define MAX_AREA_STATE_BYTES		32
+#define MAX_AREA_PORTAL_STATE_BYTES	24
+#ifndef MAX_PATH
+#define MAX_PATH					260
+#endif

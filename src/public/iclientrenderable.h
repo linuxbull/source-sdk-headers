@@ -152,3 +152,68 @@ public:
 
 
 // CDefaultClientRenderable is not needed by C_BaseEntity and is omitted.
+
+// Default implementation used by econ item views.
+class CDefaultClientRenderable : public IClientUnknown, public IClientRenderable
+{
+
+public:
+	CDefaultClientRenderable();
+	virtual const Vector &			GetRenderOrigin( void ) = 0;
+	virtual const QAngle &			GetRenderAngles( void ) = 0;
+	virtual const matrix3x4_t &		RenderableToWorldTransform() = 0;
+	virtual bool					ShouldDraw( void ) = 0;
+	virtual bool					IsTransparent( void ) = 0;
+	virtual bool					IsTwoPass( void );
+	virtual void					OnThreadedDrawSetup();
+	virtual bool					UsesPowerOfTwoFrameBufferTexture( void );
+	virtual bool					UsesFullFrameBufferTexture( void );
+	virtual ClientShadowHandle_t	GetShadowHandle() const;
+	virtual ClientRenderHandle_t&	RenderHandle();
+	virtual int						GetBody();
+	virtual int						GetSkin();
+	virtual bool					UsesFlexDelayedWeights();
+	virtual const model_t*			GetModel( ) const;
+	virtual int						DrawModel( int flags );
+	virtual void					ComputeFxBlend( );
+	virtual int						GetFxBlend( );
+	virtual bool					LODTest();
+	virtual bool					SetupBones( matrix3x4_t *pBoneToWorldOut, int nMaxBones, int boneMask, float currentTime );
+	virtual void					SetupWeights( const matrix3x4_t *pBoneToWorld, int nFlexWeightCount, float *pFlexWeights, float *pFlexDelayedWeights );
+	virtual void					DoAnimationEvents( void );
+	virtual IPVSNotify*				GetPVSNotifyInterface();
+	virtual void					GetRenderBoundsWorldspace( Vector& absMins, Vector& absMaxs );
+	virtual void	GetColorModulation( float* color );
+	virtual bool	ShouldReceiveProjectedTextures( int flags );
+	virtual bool	GetShadowCastDistance( float *pDist, ShadowType_t shadowType ) const;
+	virtual bool	GetShadowCastDirection( Vector *pDirection, ShadowType_t shadowType ) const;
+	virtual void	GetShadowRenderBounds( Vector &mins, Vector &maxs, ShadowType_t shadowType );
+	virtual bool IsShadowDirty( );
+	virtual void MarkShadowDirty( bool bDirty );
+	virtual IClientRenderable *GetShadowParent();
+	virtual IClientRenderable *FirstShadowChild();
+	virtual IClientRenderable *NextShadowPeer();
+	virtual ShadowType_t ShadowCastType();
+	virtual void CreateModelInstance();
+	virtual ModelInstanceHandle_t GetModelInstance();
+	virtual int LookupAttachment( const char *pAttachmentName );
+	virtual	bool GetAttachment( int number, Vector &origin, QAngle &angles );
+	virtual bool GetAttachment( int number, matrix3x4_t &matrix );
+	virtual float *GetRenderClipPlane();
+	virtual void RecordToolMessage();
+	virtual bool IgnoresZBuffer( void ) const;
+
+public:
+	virtual void SetRefEHandle( const CBaseHandle &handle );
+	virtual const CBaseHandle& GetRefEHandle() const;
+	virtual IClientUnknown*		GetIClientUnknown();
+	virtual ICollideable*		GetCollideable();
+	virtual IClientRenderable*	GetClientRenderable();
+	virtual IClientNetworkable*	GetClientNetworkable();
+	virtual IClientEntity*		GetIClientEntity();
+	virtual C_BaseEntity*		GetBaseEntity();
+	virtual IClientThinkable*	GetClientThinkable();
+
+public:
+	ClientRenderHandle_t m_hRenderHandle;
+};

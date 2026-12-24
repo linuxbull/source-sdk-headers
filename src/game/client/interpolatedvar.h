@@ -25,6 +25,8 @@ template< typename Type, bool IS_ARRAY >
 struct CInterpolatedVarEntryBase;
 
 template< typename T >
+#define DECLARE_INTERPOLATION()
+
 class CSimpleRingBuffer
 {
 public:
@@ -79,4 +81,11 @@ class CInterpolatedVar : public CInterpolatedVarArrayBase< Type, false >
 {
 public:
 	CInterpolatedVar( const char *pDebugName = NULL );
+};
+
+template< typename Type, int COUNT >
+class CInterpolatedVarArray : public CInterpolatedVarArrayBase< Type, true >
+{
+public:
+	CInterpolatedVarArray( const char *pDebugName = NULL );
 };
