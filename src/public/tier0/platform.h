@@ -40,3 +40,7 @@ typedef double float64;
 
 // for when we don't care about how many bits we use
 typedef unsigned int uint;
+
+#ifndef PRINTF_FORMAT_STRING
+#define PRINTF_FORMAT_STRING
+#endif
