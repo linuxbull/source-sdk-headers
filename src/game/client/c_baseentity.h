@@ -617,6 +617,8 @@ private:
 public:
   int GetFlags(void) const { return m_fFlags; }
 
+  int GetIntermediateDataSize();
+
   // Static members of the original class. To use one, uncomment it (and its
   // field) here, then define both in one of your source files.
 
