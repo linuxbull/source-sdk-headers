@@ -31,3 +31,10 @@ public:
 	vec_t operator[]( int i ) const	{ return ( &x )[i]; }
 	vec_t &operator[]( int i )		{ return ( &x )[i]; }
 };
+
+class alignas( 16 ) VectorAligned : public Vector
+{
+public:
+	VectorAligned() = default;
+	VectorAligned( vec_t X, vec_t Y, vec_t Z ) : Vector( X, Y, Z ) {}
+};
