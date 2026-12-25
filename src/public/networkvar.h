@@ -9,6 +9,7 @@
 	typedef className ThisClass;
 
 // Two vtable slots in every class that can be embedded as a network var.
+#define DECLARE_CLASS_GAMEROOT( className, baseClassName )	DECLARE_CLASS( className, baseClassName )
 #define DECLARE_EMBEDDED_NETWORKVAR() \
 	virtual void NetworkStateChanged(); \
 	virtual void NetworkStateChanged( void *pProp );

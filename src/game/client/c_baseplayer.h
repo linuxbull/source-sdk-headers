@@ -4,6 +4,7 @@
 #include "PlayerState.h"
 #include "usercmd.h"
 #include "shareddefs.h"
+#include "baseplayer_shared.h"
 #include "timedevent.h"
 #include "tier1/smartptr.h"
 #include "SoundEmitterSystem/isoundemittersystembase.h"
