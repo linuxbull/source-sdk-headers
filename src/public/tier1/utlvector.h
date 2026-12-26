@@ -25,3 +25,8 @@ protected:
 	T *m_pElements;
 #endif
 };
+
+template< class T, size_t MAX_SIZE >
+class CUtlVectorFixed : public CUtlVector< T, CUtlMemoryFixed<T, MAX_SIZE > >
+{
+};
