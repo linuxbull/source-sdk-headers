@@ -71,3 +71,16 @@ enum ImageFormat
 
 	NUM_IMAGE_FORMATS
 };
+
+enum NormalDecodeMode_t
+{
+	NORMAL_DECODE_NONE			= 0
+};
+
+struct RGBX5551_t
+{
+	unsigned short r : 5;
+	unsigned short g : 5;
+	unsigned short b : 5;
+	unsigned short x : 1;
+};

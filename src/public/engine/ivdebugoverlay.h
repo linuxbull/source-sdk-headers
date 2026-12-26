@@ -3,6 +3,7 @@
 #include "mathlib/mathlib.h"
 #include "tier0/basetypes.h"
 #include "Color.h"
+#include "materialsystem/imaterialsystem.h"
 
 #define VDEBUG_OVERLAY_INTERFACE_VERSION	"VDebugOverlay003"
 #define NDEBUG_PERSIST_TILL_NEXT_SERVER (0.0f)
@@ -10,12 +11,6 @@
 class OverlayText_t;
 class IMesh;
 class IRefCounted;
-
-enum MaterialCullMode_t
-{
-	MATERIAL_CULLMODE_CCW,
-	MATERIAL_CULLMODE_CW
-};
 
 struct DebugOverlayMeshDesc_t
 {

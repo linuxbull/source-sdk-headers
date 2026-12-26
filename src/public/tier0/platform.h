@@ -2,8 +2,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#if !defined(PLATFORM_64BITS) &&                                               \
-    (defined(_WIN64) || defined(__x86_64__) || defined(__aarch64__))
+#if !defined(PLATFORM_64BITS) && (defined(_WIN64) || defined(__x86_64__) || defined(__aarch64__))
 #define PLATFORM_64BITS
 #endif
 
@@ -29,18 +28,11 @@ typedef intptr_t intp;
 #define OVERRIDE override
 #endif
 
-// From steam/steamtypes.h
-// RTime32
-// We use this 32 bit time representing real world time.
-// It offers 1 second resolution beginning on January 1, 1970 (Unix time)
-typedef uint32 RTime32;
-
-typedef float float32;
-typedef double float64;
-
-// for when we don't care about how many bits we use
 typedef unsigned int uint;
 
 #ifndef PRINTF_FORMAT_STRING
 #define PRINTF_FORMAT_STRING
 #endif
+
+#include <stdint.h>
+typedef uintptr_t uintp;

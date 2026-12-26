@@ -21,3 +21,14 @@ struct colorVec
 };
 
 #define DECLARE_POINTER_HANDLE(name) struct name##__ { int unused; }; typedef struct name##__ *name
+
+struct color24
+{
+	unsigned char r, g, b;
+};
+
+struct Rect_t
+{
+	int x, y;
+	int width, height;
+};
